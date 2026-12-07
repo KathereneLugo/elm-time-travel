@@ -94,7 +94,9 @@ update computer mario =
       else
         min jumpCutoff gravityApplied  -- jump key released, limit speed to allow var height jumps
 
-    newX = mario.x + dt * vx
+    newX = mario.x + dt * vx 
+          |> min (computer.screen.width / 2)
+          |> max -(computer.screen.width / 2)
     newY = max 0 (mario.y + dt * vy)
   in
     { mario
